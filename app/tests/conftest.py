@@ -8,10 +8,9 @@ from sqlalchemy import insert
 
 from app.config import settings
 from  app.database import Base, async_session_maker,engine
-from app.Users.models import  UsersModel
-from app.URLS.models import URLsModel
+from app.users.models import  UsersModel
+from app.urls.models import URLsModel
 from app.main import app
-
 
 @pytest.fixture(autouse=True, scope="session")
 async def prepare_database():
@@ -25,20 +24,15 @@ async def prepare_database():
         with open(f"app/tests/to_{model}.json", "r") as file:
             return json.load(file)
 
-
-
     user = open_json("users")
     links = open_json("links")
 
     for item in links:
         item["created_at"] = datetime.strptime(item["created_at"], "%Y-%m-%d")
 
-
     async  with async_session_maker() as session:
         add_users = insert(UsersModel).values(user)
         add_links = insert(URLsModel).values(links)
-
-
 
         await  session.execute(add_users)
         await  session.execute(add_links)
@@ -49,8 +43,6 @@ async def ac():
     transport = ASGITransport(app=app)
     async with AsyncClient(transport=transport, base_url="http://test") as ac:
         yield ac
-
-
 
 @pytest.fixture(scope="session")
 def event_loop(request):

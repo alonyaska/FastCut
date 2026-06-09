@@ -4,7 +4,6 @@ from  sqlalchemy.orm import  DeclarativeBase, sessionmaker
 from app.config import settings
 import redis.asyncio as redis
 
-
 if settings.MODE == "TEST":
     DATABASE_URL = settings.TEST_DATABASE_URL
     DATABASE_PARAMS = {"poolclass": NullPool}
@@ -12,9 +11,7 @@ else:
     DATABASE_URL = settings.DATABASE_URL
     DATABASE_PARAMS = {}
 
-
 engine = create_async_engine(settings.DATABASE_URL, **DATABASE_PARAMS)
-
 
 async_session_maker = async_sessionmaker(
     bind=engine,           # Передаем наш асинхронный движок
@@ -25,13 +22,9 @@ async_session_maker = async_sessionmaker(
 class Base(DeclarativeBase):
     pass
 
-
 async def get_async_session():
     async with async_session_maker() as session:
         yield session
-
-
-
 
 async def get_redis():
     client = redis.from_url(f"redis://{settings.REDIS_HOST}:{settings.REDIS_PORT}", decode_responses=True)
