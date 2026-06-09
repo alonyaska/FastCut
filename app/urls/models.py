@@ -5,10 +5,8 @@ from sqlalchemy.orm import relationship
 
 from  app.database import Base
 
-
 class URLsModel(Base):
     __tablename__ = "URL"
-
 
     id = Column(Integer,primary_key=True)
     user_id = Column(ForeignKey("users.id"))

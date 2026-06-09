@@ -1,9 +1,8 @@
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.URLS.models import URLsModel
-from app.URLS.utils import generate_short_code
-from app.exceptions import NotLinkToday
-
+from app.urls.models import URLsModel
+from app.urls.utils import generate_short_code
+from app.exceptions import ShortKeyAlreadyExistsException
 
 class LinkService:
 
@@ -26,8 +25,5 @@ class LinkService:
             return new_link
         except Exception:
             await session.rollback()
-            raise NotLinkToday
-
-
-
+            raise ShortKeyAlreadyExistsException
 

@@ -4,18 +4,15 @@ from fastapi import Request
 from fastapi.params import Depends
 from jose import jwt, JWTError
 
-from app.Users.dao import UsersDao
+from app.users.dao import UsersDao
 from app.config import settings
 from app.exceptions import UserNotLogin, TokenAbsentException, TokenIsExpireException, IncorrectTokenType
-
 
 def get_token(request: Request):
     token = request.cookies.get("user_url_token")
     if not  token:
         raise  UserNotLogin()
     return token
-
-
 
 async def  get_current_user(token: str = Depends(get_token)):
     try:
@@ -36,5 +33,4 @@ async def  get_current_user(token: str = Depends(get_token)):
         raise IncorrectTokenType()
 
     return  user
-
 

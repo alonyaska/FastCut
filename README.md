@@ -30,8 +30,8 @@ FastCut/
 ├── app/
 │   ├── migrations/      # Миграции базы данных (Alembic)
 │   ├── tests/           # Тесты (Unit, Integration, E2E)
-│   ├── URLS/            # Логика работы со ссылками (Service, DAO, Router)
-│   ├── Users/           # Логика работы с пользователями (Auth)
+│   ├── urls/            # Логика работы со ссылками (Service, DAO, Router)
+│   ├── users/           # Логика работы с пользователями (Auth)
 │   ├── config.py        # Настройки Pydantic
 │   ├── database.py      # Подключение к БД и Redis
 │   └── main.py          # Точка входа приложения

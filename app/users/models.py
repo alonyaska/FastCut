@@ -3,11 +3,8 @@ from sqlalchemy.orm import relationship
 
 from  app.database import Base
 
-
-
 class  UsersModel(Base):
     __tablename__ = "users"
-
 
     id = Column(Integer, primary_key=True)
     email = Column(String, unique=True, nullable=False)
